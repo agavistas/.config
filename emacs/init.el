@@ -22,3 +22,10 @@
 (setq TeX-save-query nil)
 ;; Enable cdlatex when editing files with AuCTeX
 (add-hook 'LaTeX-mode-hook #'turn-on-cdlatex)
+
+;; Org mode testing
+;; This is primarily intended to service my note-taking
+(setq org-startup-indented t)
+(setq org-html-validation-link nil)
+(setq org-highlight-latex-and-related '(latex script entities))
+(add-hook 'org-mode-hook #'turn-on-org-cdlatex)
