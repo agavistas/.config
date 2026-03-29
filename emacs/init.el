@@ -3,11 +3,21 @@
 (scroll-bar-mode 0)
 (menu-bar-mode 0)
 
+;; Enable necessary GUI bits
+(global-display-line-numbers-mode)
+
+;; Prevent Dired from opening a trillion buffers
+(setf dired-kill-when-opening-new-dired-buffer t)
+
 ;; Load badwolf custom-theme
 (add-to-list 'custom-theme-load-path "~/.config/emacs/themes")
 (load-theme 'badwolf t)
 
 (custom-set-variables
+ ;; Enable relative line numbers
+ '(display-line-numbers-type (quote relative))
+ ;; Enable nicer gdb UI
+ '(gdb-many-windows t)
  ;; Set AuCTeX to use internal PDF viewing through the pdf-tools package
  '(TeX-source-correlate-mode t)
  '(TeX-view-program-selection
@@ -29,3 +39,11 @@
 (setq org-html-validation-link nil)
 (setq org-highlight-latex-and-related '(latex script entities))
 (add-hook 'org-mode-hook #'turn-on-org-cdlatex)
+
+(setq backup-directory-alist '(("." . "~/.config/emacs/backup"))
+  backup-by-copying t    ; Don't delink hardlinks
+  version-control t      ; Use version numbers on backups
+  delete-old-versions t  ; Automatically delete excess backups
+  kept-new-versions 20   ; how many of the newest versions to keep
+  kept-old-versions 5    ; and how many of the old
+  )

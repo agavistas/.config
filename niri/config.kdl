@@ -119,7 +119,7 @@ binds {
     Mod+E hotkey-overlay-title="Open an Editor: emacs" { spawn "emacs"; }
     Mod+Ctrl+E hotkey-overlay-title="Open a browser: Chromium" { spawn "chromium"; }
     Mod+Return hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
-    Mod+D hotkey-overlay-title="Run an Application: bemenu" { spawn "bemenu-run" "-p" "delta"; }
+    Mod+D hotkey-overlay-title="Run an Application: bemenu" { spawn-sh "PATH=~/.local/share/flatpak/exports/bin:$PATH bemenu-run -p delta"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn-sh "swaylock"; }
     Super+Shift+XF86TouchpadOff { spawn "alacritty"; }
 
@@ -151,8 +151,8 @@ binds {
     Mod+Up    { focus-window-up; }
     Mod+Right { focus-column-right; }
     Mod+B     { focus-column-left; }
-    Mod+N     { focus-window-down; }
-    Mod+P     { focus-window-up; }
+//    Mod+N     { focus-window-down; }
+//    Mod+P     { focus-window-up; }
     Mod+F     { focus-column-right; }
 
     Mod+Ctrl+Left  { move-column-left; }
@@ -160,16 +160,16 @@ binds {
     Mod+Ctrl+Up    { move-window-up; }
     Mod+Ctrl+Right { move-column-right; }
     Mod+Ctrl+B     { move-column-left; }
-    Mod+Ctrl+N     { move-window-down; }
-    Mod+Ctrl+P     { move-window-up; }
+//    Mod+Ctrl+N     { move-window-down; }
+//    Mod+Ctrl+P     { move-window-up; }
     Mod+Ctrl+F     { move-column-right; }
 
     // Alternative commands that move across workspaces when reaching
     // the first or last window in a column.
-    // Mod+N     { focus-window-or-workspace-down; }
-    // Mod+P     { focus-window-or-workspace-up; }
-    // Mod+Ctrl+N     { move-window-down-or-to-workspace-down; }
-    // Mod+Ctrl+P     { move-window-up-or-to-workspace-up; }
+    Mod+N     { focus-window-or-workspace-down; }
+    Mod+P     { focus-window-or-workspace-up; }
+    Mod+Ctrl+N     { move-window-down-or-to-workspace-down; }
+    Mod+Ctrl+P     { move-window-up-or-to-workspace-up; }
 
     Mod+Home { focus-column-first; }
     Mod+End  { focus-column-last; }
