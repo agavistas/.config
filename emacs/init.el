@@ -23,7 +23,10 @@
  '(TeX-view-program-selection
    '(((output-dvi has-no-display-manager) "dvi2tty")
      ((output-dvi style-pstricks) "dvips and gv") (output-dvi "xdvi")
-     (output-pdf "PDF Tools") (output-html "xdg-open"))))
+     (output-pdf "PDF Tools") (output-html "xdg-open")))
+ ;; Add Work Schedule
+ '(org-agenda-files
+   '("~/Documents/org/schedule.org")))
 
 ;; Necessary for pdf-tools
 (add-hook 'LaTeX-mode-hook #'pdf-tools-install)
@@ -39,6 +42,11 @@
 (setq org-html-validation-link nil)
 (setq org-highlight-latex-and-related '(latex script entities))
 (add-hook 'org-mode-hook #'turn-on-org-cdlatex)
+
+;; Display my agenda
+(setq inhibit-splash-screen t)
+(org-agenda-list)
+(delete-other-windows)
 
 (setq backup-directory-alist '(("." . "~/.config/emacs/backup"))
   backup-by-copying t    ; Don't delink hardlinks
