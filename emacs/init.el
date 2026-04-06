@@ -4,7 +4,7 @@
 (menu-bar-mode 0)
 
 ;; Enable necessary GUI bits
-(global-display-line-numbers-mode)
+(add-hook 'prog-mode-hook (lambda () (display-line-numbers-mode 1)))
 
 ;; Prevent Dired from opening a trillion buffers
 (setf dired-kill-when-opening-new-dired-buffer t)
